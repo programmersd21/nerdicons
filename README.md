@@ -24,14 +24,14 @@
   <a href="https://github.com/sponsors/programmersd21">
     <img alt="Sponsor" src="https://shieldcn.dev/badge/%E2%9D%A4%20Sponsor-this%20project-FF69B4.svg?variant=secondary&mode=light" />
   </a>
-  <a href="https://pypi.org/project/nerd-icons/">
-    <img alt="PyPI Version" src="https://shieldcn.dev/pypi/nerd-icons.svg?variant=branded&mode=light" />
+  <a href="https://pypi.org/project/nf-icons/">
+    <img alt="PyPI Version" src="https://shieldcn.dev/pypi/nf-icons.svg?variant=branded&mode=light" />
   </a>
-  <a href="https://pypi.org/project/nerd-icons/">
-    <img alt="PyPI Downloads" src="https://shieldcn.dev/pypi/dm/nerd-icons.svg?variant=secondary&mode=light" />
+  <a href="https://pypi.org/project/nf-icons/">
+    <img alt="PyPI Downloads" src="https://shieldcn.dev/pypi/dm/nf-icons.svg?variant=secondary&mode=light" />
   </a>
-  <a href="https://pypi.org/project/nerd-icons/">
-    <img alt="PyPI License" src="https://shieldcn.dev/pypi/license/nerd-icons.svg?variant=outline&mode=light" />
+  <a href="https://pypi.org/project/nf-icons/">
+    <img alt="PyPI License" src="https://shieldcn.dev/pypi/license/nf-icons.svg?variant=outline&mode=light" />
   </a>
 </p>
 
@@ -45,7 +45,7 @@
 ## Installation
 
 ```bash
-pip install nerd-icons
+pip install nf-icons
 ```
 
 Configure a [Nerd Font](https://www.nerdfonts.com/font-downloads) in your terminal to render the glyphs.

@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nerd-icons"
+name = "nf-icons"
 version = "0.1.0"
 description = "Typed Python access to every Nerd Fonts glyph."
 readme = "README.md"

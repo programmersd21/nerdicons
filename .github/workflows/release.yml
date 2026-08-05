@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/nerd-icons
+      url: https://pypi.org/p/nf-icons
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
