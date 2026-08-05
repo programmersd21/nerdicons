@@ -1,0 +1,150 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nerd-icons"
+version = "0.1.0"
+description = "Typed Python access to every Nerd Fonts glyph."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "programmersd21", email = "geniussantu1983@gmail.com" }]
+keywords = ["nerd-fonts", "icons", "glyphs", "terminal", "cli", "tui"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Terminals",
+    "Typing :: Typed",
+]
+dependencies = ["rapidfuzz>=3.0"]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "mypy>=1.10",
+    "pillow>=11",
+    "pytest>=8",
+    "ruff>=0.6",
+    "pyright>=1.1",
+]
+
+[project.scripts]
+nerdicons = "nerdicons.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/programmersd21/nerdicons"
+Documentation = "https://github.com/programmersd21/nerdicons#readme"
+Repository = "https://github.com/programmersd21/nerdicons"
+Issues = "https://github.com/programmersd21/nerdicons/issues"
+Changelog = "https://github.com/programmersd21/nerdicons/blob/main/CHANGELOG.md"
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nerdicons"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/nerdicons",
+    "generator",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+    ".venv",
+    "build",
+    "dist",
+    # Generated icon modules — linting these is pointless and slow.
+    "src/nerdicons/icons.py",
+    "src/nerdicons/cod.py",
+    "src/nerdicons/custom.py",
+    "src/nerdicons/dev.py",
+    "src/nerdicons/extra.py",
+    "src/nerdicons/fa.py",
+    "src/nerdicons/fae.py",
+    "src/nerdicons/iec.py",
+    "src/nerdicons/indent.py",
+    "src/nerdicons/indentation.py",
+    "src/nerdicons/linux.py",
+    "src/nerdicons/md.py",
+    "src/nerdicons/oct.py",
+    "src/nerdicons/pl.py",
+    "src/nerdicons/ple.py",
+    "src/nerdicons/pom.py",
+    "src/nerdicons/seti.py",
+    "src/nerdicons/weather.py",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "PTH",  # flake8-use-pathlib
+    "RUF",  # ruff-specific rules
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nerdicons", "generator"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+# ---------------------------------------------------------------------------
+# Type checking
+# ---------------------------------------------------------------------------
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+reportMissingImports = false
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+follow_imports = "skip"
+exclude = "^src/nerdicons/(cod|custom|dev|extra|fa|fae|iec|indent|indentation|linux|md|oct|pl|ple|pom|seti|weather|icons)\\.py$"
+
+[[tool.mypy.overrides]]
+module = ["rapidfuzz.*", "numpy", "numpy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# ---------------------------------------------------------------------------
+# Testing
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+pythonpath = ["."]

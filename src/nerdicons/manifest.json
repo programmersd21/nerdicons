@@ -1,0 +1,25 @@
+{
+  "namespace_counts": {
+    "cod": 540,
+    "custom": 45,
+    "dev": 613,
+    "extra": 12,
+    "fa": 1818,
+    "fae": 170,
+    "iec": 5,
+    "indent": 2,
+    "indentation": 1,
+    "linux": 134,
+    "md": 6896,
+    "oct": 310,
+    "pl": 9,
+    "ple": 34,
+    "pom": 11,
+    "seti": 167,
+    "weather": 228
+  },
+  "source_sha256": "0842e1a0f6a2e3d8fa7fd22b5aab4ff93878269c8c2c9155b307f000eaea0f94",
+  "total_icon_count": 10995,
+  "upstream_date": "2026-08-02 12:12:35+00:00",
+  "upstream_version": "3.5.0"
+}

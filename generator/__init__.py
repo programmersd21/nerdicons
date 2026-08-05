@@ -1,0 +1,1 @@
+"""Nerd Fonts metadata generator."""
