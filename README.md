@@ -24,6 +24,15 @@
   <a href="https://github.com/sponsors/programmersd21">
     <img alt="Sponsor" src="https://shieldcn.dev/badge/%E2%9D%A4%20Sponsor-this%20project-FF69B4.svg?variant=secondary&mode=light" />
   </a>
+  <a href="https://pypi.org/project/nerd-icons/">
+    <img alt="PyPI Version" src="https://shieldcn.dev/pypi/nerd-icons.svg?variant=branded&mode=light" />
+  </a>
+  <a href="https://pypi.org/project/nerd-icons/">
+    <img alt="PyPI Downloads" src="https://shieldcn.dev/pypi/dm/nerd-icons.svg?variant=secondary&mode=light" />
+  </a>
+  <a href="https://pypi.org/project/nerd-icons/">
+    <img alt="PyPI License" src="https://shieldcn.dev/pypi/license/nerd-icons.svg?variant=outline&mode=light" />
+  </a>
 </p>
 
 <p align="center">
