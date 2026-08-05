@@ -28,7 +28,7 @@ class TestIcon:
         assert github_icon.unicode() == "U+F09B"
 
     def test_frozen(self, github_icon: Icon) -> None:
-        with pytest.raises(AttributeError):  # type: ignore[misc]
+        with pytest.raises(AttributeError):  # pyright: ignore[reportUnknownMemberType]
             github_icon.name = "modified"  # type: ignore[misc]
 
 
@@ -54,11 +54,11 @@ class TestRegistryLookup:
         assert icons["fa-github"] is github_icon
 
     def test_unknown_icon_raises(self) -> None:
-        with pytest.raises(IconNotFoundError, match="definitely-not-an-icon"):  # type: ignore[misc]
+        with pytest.raises(IconNotFoundError, match="definitely-not-an-icon"):  # pyright: ignore[reportUnknownMemberType]
             icons.get("definitely-not-an-icon")
 
     def test_getitem_raises_on_missing(self) -> None:
-        with pytest.raises(IconNotFoundError):  # type: ignore[misc]
+        with pytest.raises(IconNotFoundError):  # pyright: ignore[reportUnknownMemberType]
             icons["nope-nope-nope"]
 
 
