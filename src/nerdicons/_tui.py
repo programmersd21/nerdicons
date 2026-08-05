@@ -13,12 +13,13 @@ import os
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable, Iterable
 from typing import Any
 
 from .core import Icon
 
 
-def _copy_to_clipboard(value: str) -> bool:
+def copy_to_clipboard(value: str) -> bool:
     """Copy *value* to the system clipboard.  Return ``True`` on success."""
     for command in (("wl-copy",), ("pbcopy",), ("xclip", "-selection", "clipboard")):
         if shutil.which(command[0]):
@@ -43,7 +44,7 @@ def _supports_mouse() -> bool:
 # ---------------------------------------------------------------------------
 
 
-def run(initial_query: str, search_fn: Any) -> int:
+def run(initial_query: str, search_fn: Callable[[str], Iterable[Icon]]) -> int:
     """Launch the interactive browser.  Returns an exit code."""
     if os.name == "nt":
         return _run_windows(initial_query, search_fn)
@@ -55,7 +56,7 @@ def run(initial_query: str, search_fn: Any) -> int:
 # ---------------------------------------------------------------------------
 
 
-def _run_curses(initial_query: str, search_fn: Any) -> int:
+def _run_curses(initial_query: str, search_fn: Callable[[str], Iterable[Icon]]) -> int:
     import curses
 
     query = initial_query
@@ -204,7 +205,7 @@ def _run_curses(initial_query: str, search_fn: Any) -> int:
                     candidate = scroll + (row - list_top)
                     if candidate < len(matches):
                         selected = candidate
-                        if button == curses.BUTTON1_DOUBLE_CLICKED and _copy_to_clipboard(
+                        if button == curses.BUTTON1_DOUBLE_CLICKED and copy_to_clipboard(
                             matches[selected].glyph
                         ):
                             return
@@ -217,7 +218,7 @@ def _run_curses(initial_query: str, search_fn: Any) -> int:
                 query = query[:-1]
             elif key in ("\n", "\r") and matches:
                 icon = matches[selected]
-                if _copy_to_clipboard(icon.glyph):
+                if copy_to_clipboard(icon.glyph):
                     return
             elif isinstance(key, str) and key.isprintable():
                 query += key
@@ -231,7 +232,7 @@ def _run_curses(initial_query: str, search_fn: Any) -> int:
 # ---------------------------------------------------------------------------
 
 
-def _run_windows(initial_query: str, search_fn: Any) -> int:
+def _run_windows(initial_query: str, search_fn: Callable[[str], Iterable[Icon]]) -> int:
     ctypes_module = __import__("ctypes")
     msvcrt_module = __import__("msvcrt")
 
@@ -330,7 +331,7 @@ def _run_windows(initial_query: str, search_fn: Any) -> int:
                 return 0
             if key in ("\r", "\n") and matches:
                 icon = matches[selected]
-                if _copy_to_clipboard(icon.glyph):
+                if copy_to_clipboard(icon.glyph):
                     return 0
             elif key in ("\b", "\x7f"):
                 query = query[:-1]

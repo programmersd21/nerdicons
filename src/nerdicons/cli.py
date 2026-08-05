@@ -16,7 +16,7 @@ from collections.abc import Callable
 from typing import Any, cast
 
 from . import __version__
-from ._tui import _copy_to_clipboard
+from ._tui import copy_to_clipboard
 from ._tui import run as _run_tui
 from .core import Icon
 from .icons import MANIFEST, icons
@@ -51,6 +51,11 @@ def _use_color() -> bool:
 
 def _search_matches(query: str, limit: int = 10) -> list[Icon]:
     return list(icons.search(query, limit=limit)) if query else []
+
+
+def _search_wrapper(query: str) -> list[Icon]:
+    """Wrapper for _search_matches to use as search_fn in TUI."""
+    return _search_matches(query)
 
 
 def _format_icon(icon: Icon, fmt: str) -> str:
@@ -115,7 +120,7 @@ def _cmd_get(args: Any) -> int:
 
 
 def _cmd_browse(args: Any) -> int:
-    return _run_tui(args.query, lambda q: _search_matches(q))
+    return _run_tui(args.query, _search_wrapper)
 
 
 def _cmd_copy(args: Any) -> int:
@@ -124,7 +129,7 @@ def _cmd_copy(args: Any) -> int:
         print(f"No icon matches {args.query!r}", file=sys.stderr)
         return _EXIT_NOT_FOUND
     icon = results[0]
-    if not _copy_to_clipboard(icon.glyph):
+    if not copy_to_clipboard(icon.glyph):
         print(
             "No supported clipboard utility found (tried wl-copy, pbcopy, xclip).",
             file=sys.stderr,
@@ -247,9 +252,7 @@ _Handler = Callable[[_Args], int]
 
 _COMMAND_DISPATCH: dict[str, _Handler] = {
     "search": lambda args: (
-        _run_tui(args.query, lambda q: _search_matches(q))
-        if args.interactive
-        else _cmd_search(args)
+        _run_tui(args.query, _search_wrapper) if args.interactive else _cmd_search(args)
     ),
     "get": _cmd_get,
     "browse": _cmd_browse,

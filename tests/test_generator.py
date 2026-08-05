@@ -47,7 +47,7 @@ class TestParse:
     def test_parse_produces_glyphs(self) -> None:
         source = Path("assets/glyphnames.json")
         if not source.exists():
-            pytest.skip("glyphnames.json not available")
+            pytest.skip("glyphnames.json not available")  # type: ignore[misc]
 
         metadata, glyphs = parse(source)
         assert "version" in metadata

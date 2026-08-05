@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from typing import Any, cast
 
 
 def _run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -35,7 +36,7 @@ class TestSearch:
 
     def test_search_json(self) -> None:
         result = _run("search", "rust", "--json")
-        data = json.loads(result.stdout)
+        data = cast(list[dict[str, Any]], json.loads(result.stdout))
         assert isinstance(data, list)
         assert len(data) > 0
         assert "name" in data[0]
