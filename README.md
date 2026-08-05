@@ -21,6 +21,9 @@
   <a href="https://github.com/programmersd21/nerdicons/releases">
     <img alt="Release" src="https://shieldcn.dev/github/release/programmersd21/nerdicons.svg?variant=secondary" />
   </a>
+  <a href="https://github.com/sponsors/programmersd21">
+    <img alt="Sponsor" src="https://shieldcn.dev/badge/%E2%9D%A4%20Sponsor-this%20project-FF69B4.svg?variant=secondary&mode=light" />
+  </a>
 </p>
 
 <p align="center">
@@ -188,3 +191,12 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
 ruff format . && ruff check . && mypy src generator tests && pyright && pytest
 ```
+
+
+---
+
+<p align="center">
+  <a href="https://repostars.dev/?repos=programmersd21%2Fnerdicons&theme=espresso">
+    <img src="https://repostars.dev/api/embed?repo=programmersd21%2Fnerdicons&theme=espresso" alt="RepoStars" />
+  </a>
+</p>
